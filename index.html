@@ -1,64 +1,101 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MINI+ Motion — Swerve and turret firmware</title>
-<meta name="description" content="Compare heading and signed position control for the original Axon MINI+. Explore both routes from home and set up FTC TeamCode.">
+<meta name="description" content="Compare heading and signed position control for the original Axon MINI+. Explore both routes and set up FTC TeamCode.">
 <style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#102c45;--blue:#164fd1;--paper:#edf4f9;--muted:#405974;--rule:#b8cede;--brass:#ab4c10}
 *{box-sizing:border-box}
-:root{--ink:#18201e;--rule:#c8ceca;--mono:Consolas,"Courier New",monospace;--accent:#ff622f}
-body{margin:auto;padding:0 5%;max-width:1370px;background:#fafaf7;color:var(--ink);font:16px/1.55 Arial,sans-serif}
-a{color:inherit;text-underline-offset:4px}a:hover{color:#b83600}
-header,nav,.brand,footer,.row,.actions,.line,.readouts{display:flex;align-items:center;justify-content:space-between;gap:22px}
-header{border-bottom:2px solid;height:79px;font-size:14px}
-.brand{gap:6px;font:bold 20px Arial;text-decoration:none;letter-spacing:-.8px}
-.brand svg{width:30px;margin-right:5px}.brand i{font-style:normal;font-weight:400}
-nav{gap:36px}nav a{text-decoration:none}
-.tag,.meta,.eyebrow,.note,.ticks,footer{font:13px/1.5 var(--mono)}
-.eyebrow,.meta{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
-.eyebrow{color:#77442f}
-.hero,.guide{display:grid;grid-template-columns:44% 51%;gap:5%;align-items:center;padding:52px 0}
-h1,h2,h3,p{margin:0}h1,h2{font-weight:500;line-height:1.03;letter-spacing:-.055em}
-h1{font-size:clamp(44px,5vw,75px);margin:27px 0 22px}
-.intro p{max-width:420px;font-size:19px;line-height:1.5}
-.actions{justify-content:flex-start;gap:25px;margin:32px 0 18px}
-.btn{display:inline-flex;align-items:center;gap:14px;font-weight:bold;font-size:15px}
-.actions .btn:first-child{background:var(--ink);padding:11px 18px;color:white;text-decoration:none}
-.actions .btn:first-child:hover{background:#983910}
-.note{color:#555e57}
-.panel{background:#1c2120;color:#fff;padding:20px 24px 14px;position:relative}
-.panel .meta,.ticks{color:#c6ceca}
-.switch{display:flex;border:1px solid #84918a}
-button{cursor:pointer;background:none;border:0;color:white;padding:7px 14px;font:14px Arial}
-button[aria-pressed=true]{background:#f4f4ef;color:#111}
-.dial{display:block;max-height:355px;width:100%;margin:6px auto}
-.readouts{border-top:1px solid #59605d;padding:13px 0 4px}
-.readouts div:last-child{text-align:right}strong{display:block;font:30px var(--mono)}
-.orange{color:#ff8054}input{width:100%;accent-color:var(--accent);margin:6px 0;cursor:pointer}
-section{border-top:2px solid;padding:46px 0 62px}
-.guide{align-items:start}
-h2{font-size:clamp(36px,3.7vw,54px);margin:14px 0 20px}
-h3{font-size:21px;font-weight:500;letter-spacing:-.03em}
-p{max-width:65ch;color:#404844}
-.warning{font-size:14px;margin-top:24px;max-width:76ch}
-.steps{counter-reset:n}
-.steps article{position:relative;padding:0 0 19px 44px;margin-bottom:16px;border-bottom:1px solid var(--rule)}
-.steps article:before{counter-increment:n;content:counter(n,decimal-leading-zero);font:14px var(--mono);position:absolute;top:6px;left:0;color:#77442f}
-code,pre{font:14px/1.5 var(--mono)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edeee9;padding:16px;overflow:auto}
-table{width:100%;border-collapse:collapse;margin:30px 0;text-align:left}
-td,th{padding:14px 8px;border-bottom:1px solid var(--rule)}
-th{font:13px var(--mono);color:#47504d}
+body{margin:0;color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif}
+button,input{font:inherit;color:inherit;accent-color:var(--blue)}
+button,a,input[type=range]{cursor:pointer;touch-action:manipulation}
+button{background:transparent;border:0;padding:0}
+a{color:var(--blue);text-underline-offset:4px}
+button:hover,a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #aa4500;outline-offset:4px}
+.wrap,section,footer{width:min(90%,1190px);margin:auto}
+header,nav,.brand,.switch,.row,.actions,.presets,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:22px 0}
+.brand{color:var(--ink);text-decoration:none;font-size:24px;letter-spacing:-1px;gap:9px;font-weight:770}
+.brand svg{width:36px}
+nav{gap:32px;font-size:15px;font-weight:590}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:last-child,.primary{background:var(--blue);color:white;padding:9px 17px;border-radius:5px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-size:clamp(38px,4.2vw,61px);font-weight:650;line-height:1.02;letter-spacing:-.055em}
+h3{font-size:22px;letter-spacing:-.03em;font-weight:630;margin-bottom:6px}
+p{color:var(--muted);max-width:66ch}
+#demo{background:var(--paper)}
+.instrument{display:grid;grid-template-columns:41% 55%;gap:4%;align-items:center;padding:36px 0 46px}
+.controls{max-width:460px}
+.head p{margin:16px 0 25px;line-height:1.42}
+.switch{gap:0;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.switch button{font-weight:590;flex:1;color:var(--muted);padding:8px 0 10px;border-bottom:3px solid transparent}
+.switch [aria-pressed=true]{color:var(--blue);border-color:currentColor}
+.row label{font-weight:520}
+.entry{font-size:25px;font-weight:640;background:white;border-radius:5px;display:flex;align-items:center;padding-right:9px;color:var(--blue)}
+#degrees{font-variant-numeric:tabular-nums;text-align:right;border:0;background:none;width:90px;padding:3px 0}
+#angle{margin:10px 0 2px;width:100%;height:26px}
+.presets{gap:0}
+.presets button{padding:5px 0;min-width:42px;font-size:15px;font-weight:560}
+.presets button[aria-pressed=true]{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+.command{display:block;color:var(--ink);font:17px/1.5 Consolas,monospace;margin:16px 0 12px}
+.actions{justify-content:flex-start;gap:20px;font-size:15px;font-weight:600}
+.actions button:not(.primary){color:var(--blue)}
+figure{background-image:radial-gradient(#c2d6e3 .8px,transparent .95px);background-size:16px 16px;text-align:center}
+.dial{display:block;width:100%;touch-action:none;cursor:grab;user-select:none}
+.dial:active{cursor:grabbing}
+#result{display:block;color:var(--blue);font-size:clamp(24px,2.5vw,38px);letter-spacing:-.04em;font-weight:670;line-height:1.2}
+#explain{display:block;font-size:16px;margin:5px auto;color:var(--muted);min-height:3.1em;max-width:45ch}
+figcaption span,figcaption output{background:var(--paper);width:fit-content;margin:auto;padding:0 9px}
+.shaft{margin:14px auto 4px;width:84%;font-size:14px;color:var(--muted)}
+.rail{height:8px;position:relative;background:#cbdeef;border-radius:3px;margin:8px 3px}
+.rail:before{content:"";position:absolute;left:50%;top:-3px;height:14px;border-left:1px solid var(--ink)}
+#extent{position:absolute;background:#446bc3;height:100%}
+#cursor{position:absolute;width:5px;height:20px;top:-6px;background:var(--ink);transform:translateX(-50%)}
+.rail-labels{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.rail-labels b{color:var(--ink);font-weight:600}
+.examples{display:flex;align-items:baseline;padding:18px 0;gap:25px;font-size:15px;flex-wrap:wrap}
+.examples button{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.examples span{margin-left:auto;color:var(--muted)}
+section{padding:76px 0;border-top:1px solid var(--rule)}
+.guide{display:grid;grid-template-columns:34% 60%;gap:6%}
+h2{font-size:clamp(32px,3.4vw,48px);margin-bottom:22px}
+.warning{font-size:15px;margin-top:20px}
+.steps{counter-reset:step}
+.steps article{position:relative;padding-left:43px}
+.steps article+article{margin-top:32px}
+.steps article:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:3px;background:var(--paper);color:var(--blue);width:28px;line-height:28px;text-align:center;border-radius:50%}
+pre{background:var(--paper);padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font: .94em/1.5 Consolas,monospace}
+table{width:100%;border-collapse:collapse;margin:25px 0;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:13px 5px}
+th{font-weight:550;color:var(--muted);font-size:15px}
 td:last-child,th:last-child{text-align:right}
-footer{padding:22px 0;border-top:1px solid}
-@media(max-width:880px){.hero,.guide{grid-template-columns:1fr;gap:32px;padding:32px 0}.intro p{max-width:580px}.panel{width:100%}header .tag{display:none}nav{gap:16px}}
-@media(max-width:560px){body{padding:0 4%}.brand i,nav a:first-child{display:none}header{height:65px;gap:4px}nav{font-size:13px}.panel{padding:14px}.row{gap:4px}button{padding:6px 10px}.actions{gap:14px}.actions .btn:first-child{padding:10px}.intro p{font-size:17px}.meta{font-size:11px}.steps article{padding-left:32px}table{font-size:14px}th,td{padding:12px 2px}td:nth-child(3),th:nth-child(3){display:none}td:last-child{white-space:nowrap}footer{display:block}footer a{display:block;margin-top:12px}}
+footer{padding:24px 0;font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:930px){.instrument{grid-template-columns:45% 54%;gap:1%}.examples{gap:15px}.examples span{margin:0}.actions{gap:13px}}
+@media(max-width:760px){.instrument,.guide{display:flex;flex-direction:column;gap:22px;align-items:stretch}.instrument{padding:25px 0}.controls{display:contents}figure{order:1;max-width:470px;width:100%;margin:auto}.head{order:0}.switch{order:0;margin:0}.fields{order:2}.controls p{font-size:16px;margin:10px 0 0}.dial{max-height:300px}#explain{min-height:0;font-size:15px}.examples{gap:12px}.examples span{width:100%}section{padding:42px 0}.steps article{padding-left:36px}nav{gap:14px}.brand{font-size:20px}.brand svg{width:28px}header{padding:15px 0}nav a:last-child{padding:7px 11px}.command{margin-top:10px}}
+@media(max-width:540px){nav a:first-child{display:none}table{font-size:14px}th,td{padding:12px 2px}td:nth-child(3),th:nth-child(3){display:none}td:last-child{white-space:nowrap}footer{display:block}footer a{display:block;margin-top:12px}.actions{justify-content:space-between}.instrument{gap:13px}.examples{font-size:14px}.brand{gap:4px}nav{font-size:14px}h1{font-size:35px}}
+@media(max-width:395px){header{gap:8px}.brand{font-size:17px;white-space:nowrap}.brand svg{width:22px}nav{gap:10px;font-size:13px}nav a:last-child{padding:6px 8px}.actions{gap:8px;font-size:14px}.primary{padding:9px 12px}.head p{font-size:15px}h1{font-size:31px}}
 </style></head>
-<body><header><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#171916" stroke-width="6" stroke-dasharray="67 24" transform="rotate(-42 18 18)"/><path stroke="#ff5625" stroke-width="5" d="M18 2v16"/><circle cx="18" cy="18" r="4" fill="#ff5625"/></svg>MINI+ <i>Motion</i></a><nav><a href="#demo">Simulator</a><a href="#guide">Setup</a><a href="#downloads">Downloads ↓</a></nav><span class="tag"><span class="dot"></span>Bench beta 0.1</span></header>
-<main id="top"><div class="hero"><div class="intro"><div class="eyebrow">Axon MINI+ / SA33</div>
-<h1>Multi-turn control<br>for FTC servos</h1>
-<p>Send an angle from TeamCode. The MINI+ tracks the shaft and drives to the target within your configured limits.</p>
-<div class="actions"><a class="btn" href="#downloads">Get firmware <span>↓</span></a><a class="btn alt" href="#guide">Setup guide <span>↗</span></a></div>
-<div class="note">MK1 programmer required · ±270° default</div></div>
-<div class="panel" id="demo"><div class="row"><span class="meta"><span class="dot"></span>From zero</span><div class="switch" role="group" aria-label="Route mode"><button id="swerve" aria-pressed="true">Swerve</button><button id="turret" aria-pressed="false">Turret</button></div></div>
-<svg class="dial" viewBox="0 0 464 364" role="img" aria-labelledby="dialtitle"><title id="dialtitle">Illustration of shaft travel from marked home</title>
+<body id="top">
+<header class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#102c45" stroke-width="5" stroke-dasharray="67 24" transform="rotate(-42 18 18)"/><path stroke="#164fd1" stroke-width="5" d="M18 2v16"/><circle cx="18" cy="18" r="4" fill="#164fd1"/></svg>MINI+ Motion</a>
+<nav><a href="#demo">Simulator</a><a href="#guide">Setup</a><a href="#downloads">Downloads</a></nav></header>
+<main>
+<div id="demo"><div class="wrap instrument">
+<div class="controls">
+<div class="head"><h1>MINI+ shaft control</h1>
+<p>Explore multi-turn FTC firmware for the original Axon MINI+. Drag the shaft or set an angle, then compare the routes.</p></div>
+<div class="switch" role="group" aria-label="Firmware mode"><button id="swerve" aria-pressed="true">Swerve</button><button id="turret" aria-pressed="false">Turret</button></div>
+<div class="fields">
+<div class="row"><label for="degrees">Command angle</label><div class="entry"><input id="degrees" type="number" min="-270" max="270" value="270" step="1">°</div></div>
+<input type="range" id="angle" min="-270" max="270" value="270" step="1" aria-label="Command angle in degrees">
+<div class="presets" aria-label="Preset angles"><button data-angle="-270">−270°</button><button data-angle="-90">−90°</button><button data-angle="0">0°</button><button data-angle="90">+90°</button><button data-angle="270">+270°</button></div>
+<code class="command" id="code">mini.setHeading(270);</code>
+<div class="actions"><button class="primary" id="compare">Compare modes</button><button id="replay">Replay</button><button id="reset">Reset</button></div>
+</div></div>
+<figure>
+<svg id="dial" class="dial" viewBox="0 0 464 364" role="img" aria-labelledby="dialtitle"><title id="dialtitle">Drag to aim or use the angle input. Viewed from the output end.</title>
 <defs>
 <linearGradient id="edge" x2=".9" y2="1"><stop stop-color="#484e4d"/><stop offset=".17" stop-color="#959995"/><stop offset=".32" stop-color="#303332"/><stop offset=".7" stop-color="#090c0b"/><stop offset="1" stop-color="#515654"/></linearGradient>
 <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#484c49"/><stop offset=".42" stop-color="#252927"/><stop offset=".7" stop-color="#141615"/><stop offset="1" stop-color="#383e3a"/></linearGradient>
@@ -69,20 +106,29 @@ footer{padding:22px 0;border-top:1px solid}
 <g transform="translate(232 182)">
 <g stroke="#626660" stroke-dasharray="2 5"><path d="M-202 0H202M0 -148V148"/></g>
 <g id="scale"></g><circle r="132" fill="none" stroke="#5d635e" stroke-width="1"/>
-<g font-size="11" fill="#b9bdb8" text-anchor="middle" font-family="monospace"><text y="-162">0°</text><text x="-176" y="4">+90°</text><text x="176" y="4">−90°</text><text y="169">180°</text></g>
+<g font-size="15" fill="#102c45" text-anchor="middle" font-family="Archivo, sans-serif"><text y="-162">0°</text><text x="-185" y="4">+90°</text><text x="185" y="4">−90°</text><text y="169">180°</text></g>
 <g transform="rotate(-31)"><rect x="-63" y="-83" width="126" height="178" rx="23" fill="#0c0e0d" opacity=".7"/>
 <rect x="-65" y="-90" width="130" height="180" rx="21" fill="url(#edge)"/><rect x="-62" y="-87" width="124" height="174" rx="19" fill="url(#metal)" stroke="#0c0e0d" stroke-width="2"/>
 <use href="#screw" x="-47" y="-72"/><use href="#screw" x="47" y="-72"/><use href="#screw" x="-47" y="72"/><use href="#screw" x="47" y="72"/>
 <path d="M-32 -70h64M-32 -66h64M-32 66h64M-32 70h64" stroke="#090a09" stroke-width="2"/></g>
 <circle r="62" fill="url(#hub)" stroke="url(#edge)" stroke-width="3"/><circle r="52" stroke="#626660" fill="#121412"/><circle r="45" fill="url(#metal)" stroke="#070807" stroke-width="3"/>
-<path id="arc" d="M0 -132 A132 132 0 0 1 132 0" stroke="#ff6231" fill="none" stroke-linecap="round" stroke-width="6"/>
-<path d="M-5 -145 L0 -136 5 -145" fill="#fff"/>
+<path id="plan" stroke="#749bda" stroke-width="4" fill="none" stroke-dasharray="4 4"/>
+<circle id="origin" cy="-132" r="6" stroke="#102c45" fill="white" stroke-width="3"/>
+<circle id="target" cy="-132" r="11" stroke="#164fd1" fill="none" stroke-width="2"/>
+<path id="arc" d="M0 -132 A132 132 0 0 1 132 0" stroke="#164fd1" fill="none" stroke-linecap="round" stroke-width="6"/>
+<path d="M-5 -145 L0 -136 5 -145" fill="#102c45"/>
 <g id="needle" transform="rotate(90)"><path d="M-10 -30L-5 -101 0 -116 5 -101 10 -30Z" fill="#ff6534" stroke="#140e09" stroke-width="1"/><path d="M0 -102V-51" stroke="#ffc3a8" stroke-width="2"/>
 <circle cy="-132" r="8" fill="#ff5c26" stroke="#151814" stroke-width="3"/></g>
 <circle r="34" fill="#0b0c0b"/><circle r="28" stroke="url(#gold)" stroke-dasharray="4 3.04" stroke-width="8" fill="#825227"/><circle r="25" fill="url(#gold)"/><circle r="18" fill="none" stroke="#7a5025"/><circle r="13" fill="url(#edge)" stroke="#080b09" stroke-width="2"/><path d="M-8 0l4 -7h8l4 7-4 7h-8Z" fill="#0d0f0e"/></g></svg>
-<div class="readouts"><div><label class="meta" for="angle">Command</label><strong id="requested">+270°</strong></div><span style="color:#969994;font-size:25px">⟶</span><div aria-live="polite"><span class="meta">Shaft travel</span><strong class="orange" id="result">−90°</strong></div></div>
-<input type="range" id="angle" min="-270" max="270" value="270" step="1" aria-label="Command in degrees"><div class="row ticks"><span>−270°</span><span>0°</span><span>+270°</span></div></div></div>
-<section id="guide" class="guide"><div><div class="eyebrow">Installation</div><h2>Set up a MINI+</h2><p>From zero, a +270° command moves −90° in swerve mode and +270° in turret mode. Switch modes in the dial to compare the paths.</p><p class="warning">The dial illustrates ideal routes from zero. Real steering depends on the current turn. Leave room for long reversals and overshoot beyond the configured targets.</p></div>
+
+<figcaption aria-live="polite"><output id="result"></output><span id="explain"></span></figcaption>
+<div class="shaft" aria-hidden="true">
+<div class="rail"><div id="extent"></div><div id="cursor"></div></div>
+<div class="rail-labels"><span>−270°</span><span>Position <b id="position"></b></span><span>+270°</span></div>
+</div>
+</figure></div></div>
+<div class="wrap examples"><b>Examples</b><button id="example">+270° from home</button><button id="limit">Reverse at the limit</button><span>Simulated travel at ±270° limits</span></div>
+<section id="guide" class="guide"><div><h2>Set up a MINI+</h2><p>From zero, a +270° command moves −90° in swerve mode and +270° in turret mode. Switch modes in the dial to compare the paths.</p><p class="warning">Each new command starts where the previous move left the shaft. Comparing modes replays the last request from the same starting point. The animation illustrates the path, not motor speed. Swerve excludes the upper endpoint. Turret accepts both endpoints. Leave room for long reversals and overshoot beyond the configured targets.</p></div>
 <div class="steps">
 <article><h3>Check the hardware</h3><p>These experimental builds target one original MINI+ SA33 with a marked home and specific calibration. Other units, MAX+ and MK2 are unverified. Back up settings first. A failed boot may prevent recovery.</p></article>
 <article><h3>Choose the travel range</h3><p>The included firmware uses ±270°. To change it, set <code>limit_deg</code> in the source profile and rebuild the kit. Swerve requires a full turn of usable range. Follow the <a href="https://github.com/53142/axon-swerve-mode/blob/master/MINI-KIT.md">private build guide ↗</a> before flashing the matching .sfw with MK1.</p></article>
@@ -96,33 +142,125 @@ if (MiniProfile.TURRET) {
 <p>The helper converts degrees to SDK setPosition() commands. Keep the permit check and shutdown handling from the included OpMode.</p></article>
 <article><h3>Verify unloaded</h3><p>Secure the servo with full clearance, monitored power and a cutoff in reach. Start with controls released. Hold both bumpers to arm. Release to end the session. Stop immediately on heat, binding or unintended motion.</p></article>
 </div></section>
-<section id="downloads"><div class="eyebrow">Private downloads / 0.1.0 beta 1</div><h2>Firmware and TeamCode</h2>
-<p>Each ZIP includes a matched firmware image, Java files and build settings. Sign in with private repository access to download. GitHub returns a 404 for other accounts.</p>
+<section id="downloads"><h2>Firmware and TeamCode</h2>
+<p>Beta 0.1.0 is for the original MINI+ SA33 bench unit. Each ZIP includes a matched firmware image, Java files and build settings. Sign in with private repository access to download. GitHub returns a 404 for other accounts.</p>
 <table><thead><tr><th>Mode</th><th>Session</th><th>Evidence</th><th>Duty cap</th><th>ZIP</th></tr></thead><tbody>
-<tr><td>Swerve</td><td>Untimed</td><td>Emulator only</td><td>100%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-swerve-VB60108.zip" aria-label="Download Swerve VB60108">VB60108 ↓</a></td></tr>
-<tr><td>Turret</td><td>Untimed</td><td>Emulator only</td><td>100%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-turret-VB50108.zip" aria-label="Download Turret VB50108">VB50108 ↓</a></td></tr>
-<tr><td>Swerve</td><td>150 s</td><td>111 s unloaded</td><td>100%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-swerve-VB80108.zip" aria-label="Download Swerve VB80108">VB80108 ↓</a></td></tr>
-<tr><td>Turret</td><td>150 s</td><td>46 s unloaded</td><td>100%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-turret-VB70108.zip" aria-label="Download Turret VB70108">VB70108 ↓</a></td></tr>
-<tr><td>Turret</td><td>150 s</td><td>Endpoints observed</td><td>25%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-turret-VC90108.zip" aria-label="Download Turret VC90108">VC90108 ↓</a></td></tr>
+<tr><td>Swerve</td><td>Untimed</td><td>Emulator only</td><td>100%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-swerve-VB60108.zip" aria-label="Download Swerve VB60108">VB60108</a></td></tr>
+<tr><td>Turret</td><td>Untimed</td><td>Emulator only</td><td>100%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-turret-VB50108.zip" aria-label="Download Turret VB50108">VB50108</a></td></tr>
+<tr><td>Swerve</td><td>150 s</td><td>111 s unloaded</td><td>100%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-swerve-VB80108.zip" aria-label="Download Swerve VB80108">VB80108</a></td></tr>
+<tr><td>Turret</td><td>150 s</td><td>46 s unloaded</td><td>100%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-turret-VB70108.zip" aria-label="Download Turret VB70108">VB70108</a></td></tr>
+<tr><td>Turret</td><td>150 s</td><td>Endpoints observed</td><td>25%</td><td><a href="https://github.com/53142/axon-swerve-mode/releases/download/v0.1.0-beta.1/mini-turret-VC90108.zip" aria-label="Download Turret VC90108">VC90108</a></td></tr>
 </tbody></table>
 <p>Untimed builds have only run in emulation. Repeated PWM can keep the servo driving indefinitely after a host hang. Keep a physical cutoff in reach.</p>
 <p class="warning">Bench beta · Duty limits do not limit peak current. Loaded operation, failed-boot recovery and competition suitability remain unverified. <a href="https://github.com/53142/axon-swerve-mode/releases/tag/v0.1.0-beta.1"><u>Release notes and checksums ↗</u></a></p></section></main>
-<footer><span>MINI+ Motion · Independent project, unaffiliated with Axon Robotics or FIRST.</span><a href="#top">Back to top ↑</a></footer>
+<footer><span>MINI+ Motion is an independent project, unaffiliated with Axon Robotics or FIRST.</span><a href="#top">Back to top ↑</a></footer>
 <script>
-const el = id => document.getElementById(id);
+const el=id=>document.getElementById(id);
 for(let i=0;i<120;i++){
  const line=document.createElementNS("http://www.w3.org/2000/svg","line");
- line.setAttribute("transform","rotate("+i*3+")");line.setAttribute("y1","-140");line.setAttribute("y2",i%5?"-145":"-152");line.setAttribute("stroke",i%5?"#6c716c":"#e4e6df");el("scale").appendChild(line);
+ line.setAttribute("transform","rotate("+i*3+")");
+ line.setAttribute("y1","-140");
+ line.setAttribute("y2",i%5?"-145":"-152");
+ line.setAttribute("stroke",i%5?"#849eb7":"#193c67");
+ el("scale").appendChild(line);
 }
-let signed=false;
-const format=n=>(n<0?"−":n>0?"+":"")+Math.abs(n)+"°";
-function update(){
- const n=Number(el("angle").value), travel=signed?n:n>180?n-360:n<=-180?n+360:n;
- el("requested").textContent=format(n);el("result").textContent=format(travel);
- el("angle").setAttribute("aria-valuetext",format(n));el("needle").setAttribute("transform","rotate("+(-travel)+")");
- const theta=travel*Math.PI/180;
- el("arc").setAttribute("d", travel===0?"M0 -132":"M0 -132 A132 132 0 "+(Math.abs(travel)>180?1:0)+" "+(travel<0?1:0)+" "+(-132*Math.sin(theta))+" "+(-132*Math.cos(theta)));
- el("swerve").setAttribute("aria-pressed",String(!signed));el("turret").setAttribute("aria-pressed",String(signed));
+const fmt=n=>(n<0?"−":n>0?"+":"")+Math.abs(n)+"°";
+const clamp=n=>Math.max(-270,Math.min(270,Math.round(n)));
+const rad=n=>n*Math.PI/180;
+const point=n=>[-132*Math.sin(rad(n)),-132*Math.cos(rad(n))];
+function route(start,angle,signed){
+ if(signed)return angle;
+ let d=((angle-start)%360+540)%360-180;
+ if(d===-180)d=180;
+ const end=start+d;
+ return end>=270?end-360:end< -270?end+360:end;
 }
-el("angle").oninput=update;el("swerve").onclick=()=>{signed=false;update()};el("turret").onclick=()=>{signed=true;update()};update();
+function arc(from,to){
+ let d="M"+point(from).join(" ");
+ const steps=Math.ceil(Math.abs(to-from)/150);
+ for(let i=1;i<=steps;i++)
+   d+=" A132 132 0 0 "+(to<from?1:0)+" "+point(from+(to-from)*i/steps).join(" ");
+ return d;
+}
+let signed=false, start=0, command=270, shaft=0, frame=0;
+function draw(value){
+ shaft=value;
+ const percent=(value+270)/5.4;
+ el("cursor").style.left=percent+"%";
+ el("extent").style.left=Math.min(50,percent)+"%";
+ el("extent").style.width=Math.abs(50-percent)+"%";
+ el("position").textContent=fmt(Math.round(value));
+ el("needle").setAttribute("transform","rotate("+(-value)+")");
+ el("arc").setAttribute("d",arc(start,value));
+}
+function show(animate=true){
+ cancelAnimationFrame(frame);
+ const end=route(start,command,signed), travel=end-start;
+ el("compare").textContent=signed?"Compare swerve":"Compare turret";
+ el("swerve").setAttribute("aria-pressed",!signed);
+ el("turret").setAttribute("aria-pressed",signed);
+ el("angle").value=command;
+ el("degrees").value=command;
+ el("angle").setAttribute("aria-valuetext",fmt(command));
+ document.querySelectorAll("[data-angle]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.angle)===command));
+ el("code").textContent="mini."+(signed?"setAngle":"setHeading")+"("+command+");";
+ el("result").textContent=travel?Math.abs(travel)+"° "+(travel>0?"counterclockwise":"clockwise"):"No rotation";
+ el("explain").textContent="From "+fmt(start)+" to "+fmt(end)+". "+(signed?"Turret keeps the signed position.":Math.abs(travel)>180?"The shorter route crosses the travel limit.":"Swerve takes the nearest legal route.");
+ el("plan").setAttribute("d",arc(start,end));
+ el("origin").setAttribute("transform","rotate("+(-start)+")");
+ el("target").setAttribute("transform","rotate("+(-end)+")");
+ if(!animate||!travel||matchMedia("(prefers-reduced-motion: reduce)").matches){draw(end);return}
+ draw(start);
+ let then;
+ function tick(now){
+   then??=now;
+   const t=Math.min(1,(now-then)/(420+Math.abs(travel)*3));
+   draw(start+travel*t*t*(3-2*t));
+   if(t<1)frame=requestAnimationFrame(tick);
+   else draw(end);
+ }
+ frame=requestAnimationFrame(tick);
+}
+function move(n,animate=true){
+ start=clamp(shaft);
+ command=clamp(n);
+ show(animate);
+}
+let scrubbing=false;
+el("angle").oninput=e=>{
+ if(!scrubbing)start=clamp(shaft);
+ scrubbing=true;
+ command=+e.target.value;
+ show(false);
+};
+el("angle").onchange=el("angle").onpointercancel=el("angle").onblur=()=>{scrubbing=false};
+el("degrees").onchange=e=>move(e.target.value===""?command:+e.target.value);
+el("degrees").onkeydown=e=>{if(e.key==="Enter")e.target.blur()};
+el("swerve").onclick=()=>{signed=false;show()};
+el("turret").onclick=()=>{signed=true;show()};
+el("replay").onclick=()=>show();
+el("reset").onclick=()=>{start=0;command=0;show(false)};
+el("compare").onclick=()=>{signed=!signed;show()};
+el("example").onclick=()=>{signed=false;start=0;command=270;show()};
+el("limit").onclick=()=>{signed=false;start=250;command=-85;show()};
+document.querySelectorAll("[data-angle]").forEach(b=>b.onclick=()=>move(+b.dataset.angle));
+const dial=el("dial");
+function aim(e){
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(dial.getScreenCTM().inverse());
+ const x=p.x-232,y=p.y-182;
+ if(Math.hypot(x,y)<14)return;
+ const angle=Math.round(Math.atan2(-x,-y)*180/Math.PI);
+ const choices=[angle,angle-360,angle+360].filter(n=>Math.abs(n)<=270);
+ const closest=choices.sort((a,b)=>Math.abs(a-shaft)-Math.abs(b-shaft))[0];
+ command=signed?closest:angle;
+ show(false);
+}
+dial.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ start=clamp(shaft);
+ dial.setPointerCapture(e.pointerId);
+ aim(e);
+};
+dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))aim(e)};
+show(false);
 </script></body></html>
