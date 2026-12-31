@@ -4,7 +4,7 @@ Public, static site for the original MINI+ bench firmware. The angle explorer ru
 
 GitHub Pages publishes the root of main. Keep firmware, settings, logs and SDK bundles in the private repository. Download links require access to that repository.
 
-Drag the ring, select a preset or type a whole number from −270 to +270.
+Type in Target angle, use the minus and plus buttons, drag the ring, select a preset or drag the slider. The range is −270° to +270° in one-degree increments.
 The hollow marker previews the destination. Editing or switching modes
 while moving stops the current animation. Press Move or Enter to apply
 the preview. Return to zero resets the simulated shaft and keeps the

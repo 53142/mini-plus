@@ -364,6 +364,76 @@ figure{background:radial-gradient(ellipse closest-side at 50% 40%,#96553125,tran
  .dial{max-height:241px}
 }
 @media(max-width:390px){#apply,#reset{font-size:13px;padding:8px}.presets{gap:0}.command{font-size:13px}.presets button{font-size:13px;padding:4px 3px}}
+/* One editable target, one read-only shaft. */
+#demo{border-radius:0;border-block:1px solid #333335;background:#0c0c0e;box-shadow:none;width:100%;scroll-margin-top:0}
+.instrument{display:grid;width:min(90%,1030px);grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:7%;padding:52px 0;align-items:center}
+.instrument h2{font-size:clamp(28px,3vw,40px);margin:0;font-weight:560;letter-spacing:-.045em}
+.controls{display:flex;flex-direction:column;gap:22px;max-width:none}
+.switch{background:transparent;isolation:auto;border:0;border-bottom:1px solid #38383b;border-radius:0;padding:0;margin:0;gap:0}
+.switch button{font-size:16px;flex:1;padding:10px 0 13px;font-weight:520;min-height:44px}
+.switch svg{display:none}
+.switch:after{inset:auto auto -1px 0;width:50%;height:2px;box-shadow:none;background:#ffb77f;z-index:1;pointer-events:none}
+.switch:has(#turret[aria-pressed=true]):after{transform:translateX(100%)}
+.switch button[aria-pressed=true]{color:var(--blue)}
+.editor{min-width:0}
+.angleTitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.angleTitle label{font-size:19px;font-weight:540;letter-spacing:-.02em;cursor:text}
+.angleTitle span{font-size:14px;color:#bebdc2}
+.stepper{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;gap:8px}
+.stepper button,.stepper label{border:1px solid #45454a;background:#18181b;border-radius:6px;min-height:58px;display:flex;align-items:center;justify-content:center}
+.stepper button{font-size:30px;line-height:1;font-weight:400;user-select:none;touch-action:none}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper button:not(:disabled):is(:hover,:active){border-color:var(--blue);color:var(--blue)}
+.stepper label{background:#f6f5f2;color:#121215;cursor:text;border:0;position:relative;font-size:28px}
+.stepper label:focus-within{outline:3px solid #ffad68;outline-offset:2px}
+.stepper label:has([aria-invalid=true]){outline:3px solid #ff735e}
+#degrees{font:550 30px/1 Archivo,Arial,sans-serif;text-align:center;width:100%;height:100%;color:inherit;caret-color:#953300;padding:0 30px;letter-spacing:-.03em;min-width:0}
+.stepper label span{position:absolute;right:18px;top:50%;transform:translateY(-50%);pointer-events:none}
+#angle{height:38px;margin:9px 0 0;--lo:50%;--hi:66.67%}
+.presets{gap:0}
+.presets button{background:none!important;padding:4px 0;font-size:14px;min-height:34px}
+.presets button:is(:hover,[aria-pressed=true]){text-decoration:underline;text-underline-offset:4px}
+.actions{margin:0;gap:12px}
+#apply,#reset{min-height:49px;border-radius:6px;font-size:16px}
+#apply:not(:disabled){box-shadow:none;background:#ffb374}
+#apply:not(:disabled):hover{background:#ffc796;transform:none}
+#reset{background:transparent;border-color:transparent;color:#cdccd0}
+#reset:hover{text-decoration:underline}
+.command{background:transparent;box-shadow:none;border:0;border-top:1px solid #333338;border-radius:0;margin:0;padding:15px 0 0;color:#d7d6db}
+.traceLabel{margin:0}
+.trace{height:30px;margin:0}
+.instrument figure{background:none;max-width:100%;width:100%;margin:auto}
+.instrument figure:before{display:none}
+.instrument .dial{max-height:400px;filter:none}
+#result{font-weight:530;font-size:24px}
+#explain{font-size:15px;min-height:1.6em}
+.rail-labels{font-size:14px}
+.rail-labels b{margin-left:4px}
+.examples{display:none}
+#guide{border-top:0}
+@media(max-width:760px){
+ .instrument{display:flex;flex-direction:column;align-items:stretch;width:min(90%,490px);padding:20px 0;gap:10px}
+ .controls{display:contents}
+ .instrument h2{font-size:25px}
+ .switch button{font-size:15px;padding:6px 0}
+ .editor{order:0;padding:2px 0 0}
+ .angleTitle{margin-bottom:7px}
+ .angleTitle label{font-size:17px}
+ .stepper{grid-template-columns:50px minmax(0,1fr) 50px}
+ .stepper button,.stepper label{min-height:48px}
+ #degrees{font-size:25px}
+ #angle{margin:3px 0 0;height:32px}
+ .presets button{min-height:30px}
+ .instrument figure{order:1}
+ .instrument .dial{max-height:clamp(162px,54vw,252px)}
+ #result{font-size:21px}
+ #explain{margin:2px auto;font-size:14px}
+ .shaft{margin-top:4px}
+ .actions{order:2;gap:4px}
+ #apply,#reset{font-size:14px;min-height:46px}
+ .command{order:3;padding-top:8px;font-size:14px}
+ .traceLabel{display:none}
+}
 </style></head>
 <body id="top">
 <header class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#f6f5f3" stroke-width="5" stroke-dasharray="67 24" transform="rotate(-42 18 18)"/><path stroke="#ffad68" stroke-width="5" d="M18 2v16"/><circle cx="18" cy="18" r="4" fill="#ffad68"/></svg>MINI+ Motion</a>
@@ -445,23 +515,31 @@ figure{background:radial-gradient(ellipse closest-side at 50% 40%,#96553125,tran
 </div>
 </div></div>
 <div id="demo">
-<div class="console-bar"><b>MINI+ simulator</b><span>±270° shaft limits</span></div><div class="wrap instrument">
+<div class="wrap instrument">
 <div class="controls">
-<div class="head"><h2>Set a target</h2>
-<p>Drag the ring, choose a preset or type an angle. Press Move or Enter to turn the shaft.</p></div>
-<div class="switch" role="group" aria-label="Firmware mode"><button id="swerve" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 5a8 8 0 1 0 1 9M16 1v5h-5M10 10l-3 3"/><circle cx="10" cy="10" r="1"/></svg>Swerve</button><button id="turret" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 1v5m0 8v5M1 10h5m8 0h5"/></svg>Turret</button></div>
-<div class="fields">
-<div class="row"><label id="angleLabel" for="degrees">Heading</label><div class="entry"><input id="degrees" aria-describedby="error" type="number" min="-270" max="270" value="270" step="1">°</div></div>
-<input type="range" id="angle" min="-270" max="270" value="270" step="1" aria-label="Target angle in degrees">
+<h2>Servo simulator</h2>
+<div class="switch" role="group" aria-label="Firmware mode">
+<button id="swerve" aria-pressed="true">Swerve</button>
+<button id="turret" aria-pressed="false">Turret</button>
+</div>
+<div class="editor">
+<div class="angleTitle"><label for="degrees">Target angle</label><span>−270° to +270°</span></div>
+<div class="stepper">
+<button id="minus" aria-label="Decrease target by one degree">−</button>
+<label><input id="degrees" aria-label="Target angle in degrees" aria-describedby="error" type="number" required min="-270" max="270" value="90" step="1"><span aria-hidden="true">°</span></label>
+<button id="plus" aria-label="Increase target by one degree">+</button>
+</div>
+<input type="range" id="angle" min="-270" max="270" value="90" step="1" aria-label="Target angle in degrees">
 <div class="presets" aria-label="Preset angles"><button data-angle="-270">−270°</button><button data-angle="-90">−90°</button><button data-angle="0">0°</button><button data-angle="90">+90°</button><button data-angle="270">+270°</button></div>
 <p id="error" hidden>Use a whole number between −270 and +270.</p>
+</div>
 <div class="actions"><button class="primary" id="apply">Move</button><button id="reset">Return to zero</button></div>
-<div class="command"><code id="code">mini.setHeading(270);</code><button id="copy" aria-label="Copy FTC command" title="Copy FTC command"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4q0-2-2-2H4Q2 2 2 4v7q0 2 2 2h1"/></svg></button></div>
+<div class="command"><code id="code">mini.setHeading(90);</code><button id="copy" aria-label="Copy FTC command" title="Copy FTC command"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 5V4q0-2-2-2H4Q2 2 2 4v7q0 2 2 2h1"/></svg></button></div>
 <div class="traceLabel"><span>Shaft history</span><svg class="trace" aria-hidden="true" viewBox="0 0 220 44" preserveAspectRatio="none">
 <path d="M0 22H220" stroke="#68676b" stroke-dasharray="3 4"/>
 <polyline id="historyLine" fill="none" stroke="#ffab67" stroke-width="1.8" stroke-linejoin="round"/>
 <circle id="historyDot" cx="216" cy="22" r="3" fill="#fff"/></svg></div>
-</div></div>
+</div>
 <figure>
 <svg id="dial" class="dial" viewBox="0 0 464 364" role="img" aria-labelledby="dialtitle"><title id="dialtitle">Drag to preview an angle. Press Move to apply it. Viewed from the output end.</title>
 <defs>
@@ -498,8 +576,7 @@ figure{background:radial-gradient(ellipse closest-side at 50% 40%,#96553125,tran
 <div class="rail-labels"><span>−270°</span><span>Shaft <b id="position"></b></span><span>+270°</span></div>
 </div>
 </figure></div></div>
-<div class="wrap examples"><b>Try +270°</b>Switch between Swerve and Turret to preview the two routes from zero. Press Move when ready.</div>
-<section id="guide" class="guide"><div><h2>Set up a MINI+</h2><p>From zero, a +270° command moves −90° in swerve mode and +270° in turret mode. Switch modes in the dial to compare the paths.</p><p class="warning">Changing the target or mode only updates the preview. Return to zero keeps your target so you can try the other mode from home. Animation timing is illustrative. Swerve excludes the upper endpoint. Turret accepts both endpoints. Leave room for long reversals and overshoot beyond the configured targets.</p></div>
+<section id="guide" class="guide"><div><h2>Set up a MINI+</h2><p>Type a target, use the − and + buttons or drag the slider. Press Move or Enter to turn the simulated shaft. From zero, a +270° command moves −90° in swerve mode and +270° in turret mode. Switch modes in the dial to compare the paths.</p><p class="warning">Changing the target or mode only updates the preview. Return to zero keeps your target so you can try the other mode from home. Animation timing is illustrative. Swerve excludes the upper endpoint. Turret accepts both endpoints. Leave room for long reversals and overshoot beyond the configured targets.</p></div>
 <div class="steps">
 <article><h3>Check the hardware</h3><p>These experimental builds target one original MINI+ SA33 with a marked home and specific calibration. Other units, MAX+ and MK2 are unverified. Back up settings first. A failed boot may prevent recovery.</p></article>
 <article><h3>Choose the travel range</h3><p>The included firmware uses ±270°. To change it, set <code>limit_deg</code> in the source profile and rebuild the kit. Swerve requires a full turn of usable range. Follow the <a href="https://github.com/53142/axon-swerve-mode/blob/master/MINI-KIT.md">private build guide ↗</a> before flashing the matching .sfw with MK1.</p></article>
@@ -553,7 +630,7 @@ function arc(from,to){
    d+=" A132 132 0 0 "+(to<from?1:0)+" "+point(from+(to-from)*i/steps).join(" ");
  return d;
 }
-let signed=false, start=0, command=270, shaft=0, frame=0;
+let signed=false, start=0, command=90, shaft=0, frame=0;
 
 const historySamples=Array.from({length:45},()=>0);
 function draw(value){
@@ -586,7 +663,8 @@ function preview(n,typing=false){
  start=shaft;
  command=n;
  const valid=Number.isInteger(n)&&Math.abs(n)<=270;
- el("angleLabel").textContent=signed?"Signed angle":"Heading";
+ el("minus").disabled=valid&&n===-270;
+ el("plus").disabled=valid&&n===270;
  el("degrees").setAttribute("aria-invalid",!valid);
  el("apply").disabled=!valid;
  el("copy").disabled=!valid;
@@ -618,10 +696,10 @@ function preview(n,typing=false){
  el("plan").setAttribute("d",arc(start,end));
  el("target").setAttribute("transform","rotate("+(-end)+")");
  el("goal").style.left=(end+270)/5.4+"%";
- el("result").textContent=delta?"Shaft goal "+fmt(end):"Already at target";
+ el("result").textContent=delta?"Shaft destination "+fmt(end):"Already at target";
  el("explain").textContent=delta?Math.abs(delta)+"° "+(delta>0?"counterclockwise":"clockwise")+
    (!signed&&Math.abs(delta)>180?" to stay within limits.": " from "+fmt(start)+"."):"No movement needed.";
- el("apply").textContent=delta?"Move to "+fmt(end):"At target";
+ el("apply").textContent=delta?"Move":"At target";
  el("apply").disabled=!delta;
 }
 function commit(){
@@ -667,6 +745,32 @@ copyButton.onclick=async()=>{
  }
 };
 el("angle").oninput=e=>preview(+e.target.value);
+// Keep the number editable with a keyboard or on a phone without a minus key.
+for(const [id,step] of [["minus",-1],["plus",1]]){
+ const button=el(id);
+ let timer, repeating=false;
+ function adjust(){
+   const value=el("degrees").valueAsNumber;
+   preview(clamp((Number.isFinite(value)?value:0)+step));
+ }
+ function stop(){clearTimeout(timer)}
+ button.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary)return;
+   repeating=false;
+   button.setPointerCapture(e.pointerId);
+   timer=setTimeout(function repeat(){
+     repeating=true;
+     adjust();
+     if(!button.disabled)timer=setTimeout(repeat,65);
+   },420);
+ };
+ button.onpointerup=button.onlostpointercapture=button.onpointercancel=stop;
+ window.addEventListener("blur",stop);
+ button.onclick=e=>{
+   if(!repeating||e.detail===0)adjust();
+   repeating=false;
+ };
+}
 el("degrees").onfocus=e=>e.target.select();
 el("degrees").oninput=e=>preview(e.target.valueAsNumber,true);
 el("degrees").onkeydown=e=>{
@@ -809,5 +913,5 @@ if("IntersectionObserver" in window){
  new IntersectionObserver(([entry])=>root.classList.toggle("offscreen",!entry.isIntersecting)).observe(el("machine"));
 }
 draw(0);
-preview(270);
+preview(90);
 </script></body></html>
