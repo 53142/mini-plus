@@ -20,7 +20,7 @@ header{padding:22px 0}
 .brand svg{width:36px}
 nav{gap:32px;font-size:15px;font-weight:590}
 nav a{text-decoration:none;color:var(--ink)}
-nav a:last-child,.primary{background:var(--blue);color:white;padding:9px 17px;border-radius:5px}
+nav a[href="#downloads"],.primary{background:var(--blue);color:white;padding:9px 17px;border-radius:5px}
 h1,h2,h3,p,figure{margin:0}
 h1,h2{font-size:clamp(38px,4.2vw,61px);font-weight:650;line-height:1.02;letter-spacing:-.055em}
 h3{font-size:22px;letter-spacing:-.03em;font-weight:630;margin-bottom:6px}
@@ -74,25 +74,182 @@ th{font-weight:550;color:var(--muted);font-size:15px}
 td:last-child,th:last-child{text-align:right}
 footer{padding:24px 0;font-size:14px;border-top:1px solid var(--rule)}
 @media(max-width:930px){.instrument{grid-template-columns:45% 54%;gap:1%}.examples{gap:15px}.examples span{margin:0}.actions{gap:13px}}
-@media(max-width:760px){.instrument,.guide{display:flex;flex-direction:column;gap:22px;align-items:stretch}.instrument{padding:25px 0}.controls{display:contents}figure{order:1;max-width:470px;width:100%;margin:auto}.head{order:0}.switch{order:0;margin:0}.fields{order:2}.controls p{font-size:16px;margin:10px 0 0}.dial{max-height:300px}#explain{min-height:0;font-size:15px}.examples{gap:12px}.examples span{width:100%}section{padding:42px 0}.steps article{padding-left:36px}nav{gap:14px}.brand{font-size:20px}.brand svg{width:28px}header{padding:15px 0}nav a:last-child{padding:7px 11px}.command{margin-top:10px}}
+@media(max-width:760px){.instrument,.guide{display:flex;flex-direction:column;gap:22px;align-items:stretch}.instrument{padding:25px 0}.controls{display:contents}figure{order:1;max-width:470px;width:100%;margin:auto}.head{order:0}.switch{order:0;margin:0}.fields{order:2}.controls p{font-size:16px;margin:10px 0 0}.dial{max-height:300px}#explain{min-height:0;font-size:15px}.examples{gap:12px}.examples span{width:100%}section{padding:42px 0}.steps article{padding-left:36px}nav{gap:14px}.brand{font-size:20px}.brand svg{width:28px}header{padding:15px 0}nav a[href="#downloads"]{padding:7px 11px}.command{margin-top:10px}}
 @media(max-width:540px){nav a:first-child{display:none}table{font-size:14px}th,td{padding:12px 2px}td:nth-child(3),th:nth-child(3){display:none}td:last-child{white-space:nowrap}footer{display:block}footer a{display:block;margin-top:12px}.actions{justify-content:space-between}.instrument{gap:13px}.examples{font-size:14px}.brand{gap:4px}nav{font-size:14px}h1{font-size:35px}}
-@media(max-width:395px){header{gap:8px}.brand{font-size:17px;white-space:nowrap}.brand svg{width:22px}nav{gap:10px;font-size:13px}nav a:last-child{padding:6px 8px}.actions{gap:8px;font-size:14px}.primary{padding:9px 12px}.head p{font-size:15px}h1{font-size:31px}}
+@media(max-width:395px){header{gap:8px}.brand{font-size:17px;white-space:nowrap}.brand svg{width:22px}nav{gap:10px;font-size:13px}nav a[href="#downloads"]{padding:6px 8px}.actions{gap:8px;font-size:14px}.primary{padding:9px 12px}.head p{font-size:15px}h1{font-size:31px}}
+
+/* The drawing and the simulator share the same angle convention. */
+.showcase{color:white;background:radial-gradient(ellipse at 74% 34%,#356ffa,transparent 56%),linear-gradient(118deg,#092b9d,#144ad5 70%,#194ee2);overflow:hidden}
+.cover{display:grid;grid-template-columns:44% 56%;align-items:center;position:relative}
+.lead{padding:54px 0;position:relative;z-index:1}
+.lead h1{font-size:clamp(110px,14vw,202px);letter-spacing:-.052em;line-height:.85;font-weight:750;margin-left:-.045em}
+.lead h1 span{display:block;margin:15px 0 0 .08em;font-size:.43em;letter-spacing:-.04em}
+.lead p{color:#f0f6ff;max-width:395px;font-size:clamp(17px,1.65vw,21px);line-height:1.43;margin:33px 0;letter-spacing:-.012em}
+.try{display:inline-flex;align-items:center;gap:24px;background:white;color:#122a65;padding:14px 22px;font-weight:630;border-radius:5px;text-decoration:none}
+.try:hover{text-decoration:none;transform:translateY(-3px)}
+.try:hover svg{transform:translateY(4px)}
+.drawing{position:relative;margin:14px 0 24px}
+#machine{width:100%;display:block;overflow:visible}
+#explode,.drawing small{position:absolute;bottom:1%;color:white;font-size:14px}
+#explode{right:0;border:1px solid #9cbfff;padding:8px 15px;border-radius:4px;background:#0935ba}
+#explode:hover{background:white;color:#113ca7;text-decoration:none}
+.drawing small{left:0;opacity:.87}
+#assembly{transform-origin:330px 300px}
+#orbit{transform-origin:0 0}
+#horn,.gear{transform-origin:0 0}
+#horn{transform:rotate(-24deg)}
+.open #lid{transform:translateY(-125px)}
+.open #housing{transform:translateY(103px)}
+.open #gears{transform:translateY(14px)}
+.open #assembly{transform:translateY(1px) scale(.81)}
+#demo{scroll-margin-top:10px}
+.head h2{font-size:clamp(31px,3.1vw,44px);margin:0}
+.switch{position:relative}
+.switch button{border-bottom:0}
+.switch:after{content:"";position:absolute;bottom:0;left:0;width:50%;height:3px;background:var(--blue)}
+.switch:has(#turret[aria-pressed=true]):after{transform:translateX(100%)}
+.actions{justify-content:flex-start}
+#replay:before{content:"↻";display:inline-block;margin-right:8px;font-size:18px;line-height:1}
+.actions button:hover:before{transform:rotate(180deg)}
+#motion{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--paper)}
+#motion svg{width:16px}
+#motion:hover{background:#dceaff}
+#motion .play,.paused #motion .pause{display:none}
+.paused #motion .play{display:block}
+#dial{overflow:visible}
+#target{pointer-events:none}
+#guide h2,#downloads h2{letter-spacing:-.045em}
+td a{display:inline-block}
+tr:hover td{background:var(--paper)}
+@keyframes arrive{from{opacity:0;translate:0 18px}}
+@keyframes rotor{to{transform:rotate(360deg)}}
+@keyframes steer{0%,10%,100%{transform:rotate(-24deg)}36%,50%{transform:rotate(115deg)}76%,83%{transform:rotate(-132deg)}}
+@keyframes shimmer{from{stroke-dashoffset:0}to{stroke-dashoffset:-867}}
+@keyframes glide{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes settle{0%{stroke-width:7;opacity:.85}100%{stroke-width:1;opacity:1}}
+@keyframes typein{from{opacity:.4;transform:translateY(5px)}}
+#spanCount{font-weight:inherit;font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media screen{
+ html:not(.paused){scroll-behavior:smooth}
+ html:not(.paused) :is(#lid,#housing,#gears,#assembly){transition:transform .9s cubic-bezier(.22,.72,.19,1)}
+ html:not(.paused) :is(.try,.try svg,#explode,#motion,td,td a,.actions button:before){transition:transform .28s,background-color .28s,color .28s}
+ html:not(.paused) .switch:after{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+ html:not(.paused) tr:hover td a{transform:translateX(-5px)}
+ html:not(.paused) .lead>*{animation:arrive .75s backwards}
+ html:not(.paused) .lead p{animation-delay:.09s}html:not(.paused) .lead a{animation-delay:.16s}
+ #machine{animation:glide 8s ease-in-out infinite}
+ #orbit path:first-of-type{animation:shimmer 18s linear infinite}
+ #horn{animation:steer 10s cubic-bezier(.46,0,.35,1) infinite}
+ .open .gear{animation:rotor 10s linear infinite}
+ .open .gear.b{animation-direction:reverse;animation-duration:5.5s}
+ .open .gear.c{animation-duration:5.5s}
+ .paused *{animation:none!important;transition:none!important}
+ .offscreen #machine,.offscreen #machine *{animation-play-state:paused!important}
+ .reveal{animation:arrive .6s backwards}
+ .landed #target{animation:settle .45s}
+ #plan{animation:shimmer 32s linear infinite}
+ .paused #horn{transform:rotate(-24deg)}
+}
+@media(max-width:930px){.lead{padding:48px 0}.drawing{margin-bottom:40px}.drawing small{bottom:-5%;font-size:12px}#explode{bottom:-9%}.lead p{margin:22px 0}}
+@media(max-width:760px){
+ .cover{display:flex;flex-direction:column;align-items:stretch}
+ .lead{padding:35px 0 0}.lead h1{font-size:clamp(83px,18vw,125px)}
+ .lead h1 span{display:inline-block;margin:0 0 0 .34em;font-size:.38em}
+ .lead p{margin:17px 0;max-width:500px}
+ .drawing{width:100%;max-width:460px;margin:20px auto 55px}
+ .try{font-size:15px;padding:10px 15px;gap:14px}
+ nav a:first-child{display:none}
+}
+@media(max-width:540px){nav{gap:10px}.drawing small{bottom:-8%}#explode{bottom:-12%}header{gap:6px}.brand{white-space:nowrap}#motion{width:32px;height:32px}.cover .lead h1{font-size:20vw}}
+@media(max-width:370px){nav a[href="#guide"]{display:none}}
 </style></head>
 <body id="top">
 <header class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#102c45" stroke-width="5" stroke-dasharray="67 24" transform="rotate(-42 18 18)"/><path stroke="#164fd1" stroke-width="5" d="M18 2v16"/><circle cx="18" cy="18" r="4" fill="#164fd1"/></svg>MINI+ Motion</a>
-<nav><a href="#demo">Simulator</a><a href="#guide">Setup</a><a href="#downloads">Downloads</a></nav></header>
+<nav><a href="#demo">Simulator</a><a href="#guide">Setup</a><a href="#downloads">Downloads</a><button id="motion" aria-label="Pause animations"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="pause" d="M3 2H6V14H3ZM10 2H13V14H10Z"/><path class="play" d="M3 1L15 8L3 15Z"/></svg></button></nav></header>
 <main>
+<div class="showcase">
+<div class="wrap cover">
+<div class="lead">
+<h1><b id="spanCount" aria-hidden="true">540</b><i class="sr-only">540</i>°<span>of travel</span></h1>
+<p>Multi-turn firmware for the original Axon MINI+. Send an angle from FTC TeamCode and let the servo choose the route.</p>
+<a class="try" href="#demo">Try the simulator <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+</div>
+<div class="drawing">
+<svg viewBox="0 0 660 610" id="machine" role="img" aria-label="Illustrated servo assembly with a rotating output arm and a separable gear layer">
+<defs>
+<linearGradient id="shell"><stop stop-color="#202d47"/><stop offset=".31" stop-color="#44516b"/><stop offset=".335" stop-color="#0c1224"/><stop offset=".4" stop-color="#17223a"/><stop offset="1" stop-color="#050b19"/></linearGradient>
+<linearGradient id="deck" x2=".85" y2="1"><stop stop-color="#8293ae"/><stop offset=".38" stop-color="#394967"/><stop offset="1" stop-color="#1a243c"/></linearGradient>
+<linearGradient id="chrome"><stop stop-color="#59627b"/><stop offset=".18" stop-color="#fbffff"/><stop offset=".45" stop-color="#bbcce1"/><stop offset=".7" stop-color="#667794"/><stop offset=".94" stop-color="#e0f2ff"/><stop offset="1" stop-color="#77839a"/></linearGradient>
+<linearGradient id="bronze"><stop stop-color="#b0580d"/><stop offset=".24" stop-color="#ffed96"/><stop offset=".55" stop-color="#ffc43b"/><stop offset=".76" stop-color="#8c430b"/><stop offset=".92" stop-color="#ffdf79"/><stop offset="1" stop-color="#b8610c"/></linearGradient>
+<radialGradient id="shade"><stop stop-color="#00134a" stop-opacity=".8"/><stop offset="1" stop-color="#00134a" stop-opacity="0"/></radialGradient>
+<g id="fastener"><circle r="10" fill="#0d1422"/><circle r="8" fill="url(#chrome)"/><path d="M-5 0l3 -4h4l3 4-3 4h-4Z" fill="#142038"/></g>
+<g id="cog"><circle r="44" fill="#572e17" stroke="#492915" stroke-width="9" stroke-dasharray="6 4.63"/>
+<circle r="43" fill="url(#bronze)" stroke="#ffc961" stroke-width="9" stroke-dasharray="6 4.39"/>
+<circle r="35" stroke="#8a4610" fill="none" stroke-width="3"/><circle r="30" fill="#bd721d" stroke="#ffe994" stroke-width="2"/>
+<circle r="20" stroke="#402c23" stroke-width="11" stroke-dasharray="10 10.94" fill="none"/><circle r="12" fill="url(#chrome)"/><circle r="6" fill="#0e1627"/></g>
+<rect id="plate" x="-145" y="-82" width="290" height="164" rx="19"/>
+<g id="flange"><path fill-rule="evenodd" d="M-133 -77h-49q-12 0-12 12V65q0 12 12 12h49Z M-164 -46a10 10 0 1 0 0 .1Z M-164 46a10 10 0 1 0 0 .1Z"/></g>
+</defs>
+<ellipse cx="338" cy="480" rx="246" ry="84" fill="url(#shade)" transform="rotate(-13 338 480)"/>
+<g id="orbit" transform="translate(329 305)"><circle r="276" fill="none" stroke="#d7eaff" opacity=".34"/><circle r="288" fill="none" stroke="#d7eaff" opacity=".6" stroke-width="10" stroke-dasharray="1 9.053"/>
+<path d="M-276 0a276 276 0 0 1 552 0" fill="none" stroke="#bdddff" stroke-width="2" stroke-dasharray="98 769"/>
+<path d="M0 -295v32M0 295v-32M-295 0h32M295 0h-32" stroke="#ebfaff" stroke-width="2"/></g>
+<g id="assembly">
+<g id="housing">
+<path d="M320 436C268 547 94 462 39 581" stroke="#0b1020" stroke-width="22" fill="none"/>
+<path d="M320 432C268 543 94 458 39 577" stroke="#e26739" stroke-width="5" fill="none"/>
+<path d="M320 426C268 537 94 452 39 571" stroke="#d8e3f6" stroke-width="4" fill="none"/>
+<g transform="translate(330 413)"><g id="bodyLayers"></g></g>
+<g transform="translate(330 244) matrix(.94 -.46 .77 .56 0 0)">
+<use href="#plate" fill="url(#deck)" stroke="#b3cae1" stroke-width="2"/>
+<rect x="-133" y="-70" width="266" height="140" rx="13" fill="#071327"/>
+<circle cx="74" r="57" fill="url(#chrome)"/><circle cx="74" r="45" fill="#243551"/><circle cx="74" r="34" fill="none" stroke="#d98642" stroke-width="14" stroke-dasharray="7 4.87"/>
+<use href="#fastener" x="74"/>
+</g>
+<g transform="matrix(.94 -.46 0 1 267 369)">
+<path d="M8 16H251V110H8Z" fill="#121e34" stroke="#35425d"/>
+<text x="30" y="83" font-size="66" letter-spacing="-4" font-weight="800" fill="#e1ebfa">MINI<tspan fill="#ffac57">+</tspan></text>
+</g>
+</g>
+<g id="gears">
+<g transform="translate(330 226) matrix(.94 -.46 .77 .56 0 0)">
+<g transform="translate(-70 0) scale(1.27)"><use class="gear a" href="#cog"/></g>
+<g transform="translate(18 10) scale(.7)"><use class="gear b" href="#cog"/></g>
+<g transform="translate(77 -9) scale(.68)"><use class="gear c" href="#cog"/></g>
+</g></g>
+<g id="lid">
+<g transform="translate(330 238)"><g id="capLayers"/></g>
+<g transform="translate(330 196) matrix(.94 -.46 .77 .56 0 0)">
+<use href="#plate" fill="url(#deck)" stroke="#b6c9e1" stroke-width="2"/>
+<rect x="-134" y="-71" width="268" height="142" rx="14" fill="none" stroke="#162036" stroke-width="3"/>
+<path d="M20 -48H98M20 -36H98M20 -24H98M20 -12H98M20 0H98M20 12H98M20 24H98M20 36H98M20 48H98" stroke="#162239" stroke-width="5"/>
+<use href="#fastener" x="-122" y="-59"/><use href="#fastener" x="122" y="-59"/><use href="#fastener" x="-122" y="59"/><use href="#fastener" x="122" y="59"/>
+</g>
+<g transform="translate(264 228)">
+<g id="bearing"></g>
+<g transform="translate(0 -51) matrix(.94 -.46 .77 .56 0 0)">
+<g id="horn">
+<path d="M-22 0Q-22 -23 0 -23L123 -12A12 12 0 0 1 123 12L0 23Q-22 23 -22 0" fill="#ff9b45" stroke="#ffe0b0" stroke-width="2"/>
+<path d="M30 0h91" stroke="#622c16" stroke-dasharray="7 10" stroke-width="8"/>
+<use href="#fastener"/>
+</g></g></g></g></g>
+</svg>
+<button id="explode" aria-pressed="false">Explode view</button>
+<small>Concept illustration</small>
+</div>
+</div></div>
 <div id="demo"><div class="wrap instrument">
 <div class="controls">
-<div class="head"><h1>MINI+ shaft control</h1>
-<p>Explore multi-turn FTC firmware for the original Axon MINI+. Drag the shaft or set an angle, then compare the routes.</p></div>
+<div class="head"><h2>Simulate a move</h2>
+<p>Drag the shaft or enter an angle. Switch tabs to replay the same command in the other mode.</p></div>
 <div class="switch" role="group" aria-label="Firmware mode"><button id="swerve" aria-pressed="true">Swerve</button><button id="turret" aria-pressed="false">Turret</button></div>
 <div class="fields">
 <div class="row"><label for="degrees">Command angle</label><div class="entry"><input id="degrees" type="number" min="-270" max="270" value="270" step="1">°</div></div>
 <input type="range" id="angle" min="-270" max="270" value="270" step="1" aria-label="Command angle in degrees">
 <div class="presets" aria-label="Preset angles"><button data-angle="-270">−270°</button><button data-angle="-90">−90°</button><button data-angle="0">0°</button><button data-angle="90">+90°</button><button data-angle="270">+270°</button></div>
 <code class="command" id="code">mini.setHeading(270);</code>
-<div class="actions"><button class="primary" id="compare">Compare modes</button><button id="replay">Replay</button><button id="reset">Reset</button></div>
+<div class="actions"><button class="primary" id="replay">Replay</button><button id="reset">Reset</button></div>
 </div></div>
 <figure>
 <svg id="dial" class="dial" viewBox="0 0 464 364" role="img" aria-labelledby="dialtitle"><title id="dialtitle">Drag to aim or use the angle input. Viewed from the output end.</title>
@@ -128,7 +285,7 @@ footer{padding:24px 0;font-size:14px;border-top:1px solid var(--rule)}
 </div>
 </figure></div></div>
 <div class="wrap examples"><b>Examples</b><button id="example">+270° from home</button><button id="limit">Reverse at the limit</button><span>Simulated travel at ±270° limits</span></div>
-<section id="guide" class="guide"><div><h2>Set up a MINI+</h2><p>From zero, a +270° command moves −90° in swerve mode and +270° in turret mode. Switch modes in the dial to compare the paths.</p><p class="warning">Each new command starts where the previous move left the shaft. Comparing modes replays the last request from the same starting point. The animation illustrates the path, not motor speed. Swerve excludes the upper endpoint. Turret accepts both endpoints. Leave room for long reversals and overshoot beyond the configured targets.</p></div>
+<section id="guide" class="guide"><div><h2>Set up a MINI+</h2><p>From zero, a +270° command moves −90° in swerve mode and +270° in turret mode. Switch modes in the dial to compare the paths.</p><p class="warning">Each new command starts where the previous move left the shaft. Comparing modes replays the last request from the same starting point. Animation timing is illustrative. Swerve excludes the upper endpoint. Turret accepts both endpoints. Leave room for long reversals and overshoot beyond the configured targets.</p></div>
 <div class="steps">
 <article><h3>Check the hardware</h3><p>These experimental builds target one original MINI+ SA33 with a marked home and specific calibration. Other units, MAX+ and MK2 are unverified. Back up settings first. A failed boot may prevent recovery.</p></article>
 <article><h3>Choose the travel range</h3><p>The included firmware uses ±270°. To change it, set <code>limit_deg</code> in the source profile and rebuild the kit. Swerve requires a full turn of usable range. Follow the <a href="https://github.com/53142/axon-swerve-mode/blob/master/MINI-KIT.md">private build guide ↗</a> before flashing the matching .sfw with MK1.</p></article>
@@ -196,7 +353,6 @@ function draw(value){
 function show(animate=true){
  cancelAnimationFrame(frame);
  const end=route(start,command,signed), travel=end-start;
- el("compare").textContent=signed?"Compare swerve":"Compare turret";
  el("swerve").setAttribute("aria-pressed",!signed);
  el("turret").setAttribute("aria-pressed",signed);
  el("angle").value=command;
@@ -209,7 +365,8 @@ function show(animate=true){
  el("plan").setAttribute("d",arc(start,end));
  el("origin").setAttribute("transform","rotate("+(-start)+")");
  el("target").setAttribute("transform","rotate("+(-end)+")");
- if(!animate||!travel||matchMedia("(prefers-reduced-motion: reduce)").matches){draw(end);return}
+ if(!animate||!travel||root.classList.contains("paused")){draw(end);return}
+ el("dial").classList.remove("landed");
  draw(start);
  let then;
  function tick(now){
@@ -217,7 +374,7 @@ function show(animate=true){
    const t=Math.min(1,(now-then)/(420+Math.abs(travel)*3));
    draw(start+travel*t*t*(3-2*t));
    if(t<1)frame=requestAnimationFrame(tick);
-   else draw(end);
+   else {draw(end);el("dial").classList.add("landed");}
  }
  frame=requestAnimationFrame(tick);
 }
@@ -240,7 +397,6 @@ el("swerve").onclick=()=>{signed=false;show()};
 el("turret").onclick=()=>{signed=true;show()};
 el("replay").onclick=()=>show();
 el("reset").onclick=()=>{start=0;command=0;show(false)};
-el("compare").onclick=()=>{signed=!signed;show()};
 el("example").onclick=()=>{signed=false;start=0;command=270;show()};
 el("limit").onclick=()=>{signed=false;start=250;command=-85;show()};
 document.querySelectorAll("[data-angle]").forEach(b=>b.onclick=()=>move(+b.dataset.angle));
@@ -262,5 +418,66 @@ dial.onpointerdown=e=>{
  aim(e);
 };
 dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))aim(e)};
+const root=document.documentElement, preference=matchMedia("(prefers-reduced-motion: reduce)");
+function motion(enabled){
+ root.classList.toggle("paused",!enabled);
+ el("motion").setAttribute("aria-label",enabled?"Pause animations":"Enable animations");
+ el("motion").title=el("motion").getAttribute("aria-label");
+ if(!enabled){
+   show(false);
+   el("spanCount").textContent="540";
+ }
+}
+function shell(id,height){
+ let parts="";
+ for(let i=0;i<=height;i+=2){
+   const seam=i<6||i===12||i===height-6;
+   parts+='<use href="#plate" transform="translate(0 '+(-i)+') matrix(.94 -.46 .77 .56 0 0)" fill="'+(seam?"#090f22":"url(#shell)")+'"/>';
+ }
+ el(id).innerHTML=parts;
+}
+shell("bodyLayers",168);
+shell("capLayers",42);
+let flange="";
+for(let i=0;i<12;i+=2){
+ flange+='<g transform="translate(330 '+(232-i)+') matrix(.94 -.46 .77 .56 0 0)" fill="'+(i===10?"url(#deck)":"#131d30")+'"><use href="#flange"/><use href="#flange" transform="scale(-1 1)"/></g>';
+}
+el("capLayers").parentNode.insertAdjacentHTML("beforebegin",flange);
+let rings="";
+for(let i=0;i<=50;i+=2){
+ const r=i<12?67:i<25?51:i<35?36:22;
+ const fill=i<10?"url(#shell)":i<24?"url(#deck)":i<34?"url(#chrome)":"url(#bronze)";
+ rings+='<ellipse cy="'+(-i)+'" rx="'+r+'" ry="'+(.57*r)+'" fill="'+fill+'"/>';
+}
+el("bearing").innerHTML=rings;
+el("explode").onclick=()=>{
+ const open=el("machine").classList.toggle("open");
+ el("explode").setAttribute("aria-pressed",open);
+ el("explode").textContent=open?"Reassemble":"Explode view";
+};
+el("motion").onclick=()=>motion(root.classList.contains("paused"));
+preference.addEventListener("change",e=>motion(!e.matches));
+motion(!preference.matches);
+if(!preference.matches){
+ let began;
+ function revealTravel(now){
+   if(root.classList.contains("paused"))return;
+   began??=now;
+   const t=Math.min(1,(now-began)/1200);
+   el("spanCount").textContent=String(Math.round(540*(1-(1-t)**3))).padStart(3,"0");
+   if(t<1)requestAnimationFrame(revealTravel);
+ }
+ requestAnimationFrame(revealTravel);
+}
+if("IntersectionObserver" in window){
+ const reveals=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+     if(!root.classList.contains("paused"))entry.target.classList.add("reveal");
+     reveals.unobserve(entry.target);
+   }
+ });
+ document.querySelectorAll(".steps article, #downloads h2, #downloads tbody tr").forEach(node=>reveals.observe(node));
+ new IntersectionObserver(([entry])=>root.classList.toggle("offscreen",!entry.isIntersecting)).observe(el("machine"));
+}
 show(false);
 </script></body></html>

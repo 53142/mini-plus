@@ -11,3 +11,10 @@ a positive tie break and exclusive upper bound. Turret uses both endpoints.
 The animation uses illustrative timing. No telemetry or device I/O is used.
 
 Archivo is hosted locally under the [SIL Open Font License](archivo-license.txt).
+
+The opening servo is an original conceptual SVG. Its exploded layers show
+the relationship between output, gears and housing schematically. The
+gear geometry, motor and relative speeds are illustrative. The page
+honors reduced motion at startup. The header button overrides that
+preference for the current page. The simulator tabs are the only mode
+selectors, and Replay repeats a move without switching modes.
