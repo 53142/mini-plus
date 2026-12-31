@@ -18,3 +18,8 @@ gear geometry, motor and relative speeds are illustrative. The page
 honors reduced motion at startup. The header button overrides that
 preference for the current page. The simulator tabs are the only mode
 selectors, and Replay repeats a move without switching modes.
+
+Drag the loose parts in the header to move them, or select the center
+assembly to separate its layers. The shaft history graph shows recent
+simulated position samples. Its horizontal axis is sample order, so it
+cannot measure real time, speed or servo latency.
